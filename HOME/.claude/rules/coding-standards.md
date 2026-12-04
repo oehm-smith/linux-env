@@ -5,6 +5,12 @@
 - Make the SMALLEST reasonable changes to achieve the outcome.
 - Prefer simple, clean, maintainable solutions over clever ones. Readability trumps conciseness or performance.
 - Reduce code duplication, even if refactoring takes extra effort.
+- **DRY — look for existing code before writing new code.** Before adding a helper, translation, validation, or utility, grep the codebase for similar functionality. If a near-match exists:
+  - Reuse it as-is if the shape fits.
+  - Extend it (add a param, generalise the body) if the shape almost fits — only if the extension is honest, not a shoehorn.
+  - If you add new logic alongside an existing helper, step back and ask: "should this live inside the shared helper so every caller benefits?" Prefer pushing logic down to a single shared gate (one function every caller routes through) over duplicating it at each call site.
+  - When two call paths exist for the same concern (e.g. two commands that both clone, two routes that both validate the same input), they MUST go through the same core function. If they currently don't, converging them is part of the task.
+  - Reach for `grep`/`rg`/`Glob` early. A 5-second search prevents a 50-line duplicate.
 - NEVER throw away or rewrite implementations without EXPLICIT permission from Brooke.
 - Get Brooke's explicit approval before implementing backward compatibility.
 - Match the style and formatting of surrounding code. Consistency within a file trumps external standards.

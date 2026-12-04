@@ -69,6 +69,15 @@ not a security concern here: no shell string is being interpreted as
 code; `"$@"` forwards argv entries, and the baked variables are
 install-time constants we control.
 
+**Install the wrapper to `~/.local/bin/<tool>`, not `~/bin/<tool>`.**
+`~/bin` is a symlink into the dotfiles repo
+(`/opt/linux-env/HOME/bin`), so anything written there becomes a
+dotfile change. Regenerable wrappers — anything an `install.sh`
+produces from a template — are not dotfiles; they belong in
+`~/.local/bin`, which is on PATH *after* `~/bin` so a stale copy in
+`~/bin` would silently shadow a fresh install. The wrapper is
+`install.sh`'s output, not source: if lost, re-run install.
+
 ### Version drift awareness
 
 Pinning via `.python-version` means you won't notice when Python has
