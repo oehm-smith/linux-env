@@ -1,324 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "agentPushNotifEnabled": true,
-  "alwaysThinkingEnabled": true,
   "cleanupPeriodDays": 3650,
-  "editorMode": "vim",
-  "effortLevel": "medium",
-  "enabledPlugins": {
-    "engineering@knowledge-work-plugins": true,
-    "productivity@knowledge-work-plugins": true,
-    "superpowers@superpowers-marketplace": true,
-    "typescript-lsp@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "knowledge-work-plugins": {
-      "source": {
-        "repo": "anthropics/knowledge-work-plugins",
-        "source": "github"
-      }
-    }
-  },
-  "feedbackSurveyState": {
-    "lastShownTime": 1754087209311
-  },
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "command": "~/.claude/scripts/aboutme-header-hook.sh",
-            "statusMessage": "Checking ABOUTME header...",
-            "timeout": 5,
-            "type": "command"
-          }
-        ],
-        "matcher": "Write"
-      },
-      {
-        "hooks": [
-          {
-            "command": "~/.claude/scripts/aboutme-header-hook.sh",
-            "statusMessage": "Checking ABOUTME header...",
-            "timeout": 5,
-            "type": "command"
-          }
-        ],
-        "matcher": "Edit"
-      },
-      {
-        "hooks": [
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(npm install*)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(npm i *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(npm add *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(pnpm install*)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(pnpm add *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(pnpm i *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(pip install *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(pip3 install *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(uv add *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/post-install-audit.sh",
-            "if": "Bash(uv pip install *)",
-            "statusMessage": "Running dependency audit...",
-            "timeout": 30,
-            "type": "command"
-          }
-        ],
-        "matcher": "Bash"
-      },
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "command": "~/.claude/scripts/git-safety-hook.sh",
-            "statusMessage": "Checking git safety...",
-            "timeout": 5,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/no-heredoc-hook.sh",
-            "statusMessage": "Checking for HEREDOCs...",
-            "timeout": 5,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/mr-closes-hook.py",
-            "statusMessage": "Checking MR/PR Closes reference...",
-            "timeout": 5,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(npm install*)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(npm i *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(npm add *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(pnpm install*)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(pnpm add *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(pnpm i *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(pip install *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(pip3 install *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(uv add *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          },
-          {
-            "command": "~/.claude/scripts/pre-install-check.sh",
-            "if": "Bash(uv pip install *)",
-            "statusMessage": "Checking package against blocklist...",
-            "timeout": 10,
-            "type": "command"
-          }
-        ],
-        "matcher": "Bash"
-      },
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          },
-          {
-            "command": "afplay /System/Library/Sounds/Funk.aiff",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "StopFailure": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "command": "/Users/brooke/.config/iterm2/cc-status",
-            "type": "command"
-          }
-        ]
-      }
-    ]
-  },
-  "inputNeededNotifEnabled": true,
   "permissions": {
     "allow": [
       "Bash(glab issue *)",
@@ -367,11 +49,454 @@
       "Bash(cal:*)"
     ]
   },
-  "preferredNotifChannel": "kitty",
-  "statusLine": {
-    "command": "~/.claude/statusline-philips.sh",
-    "type": "command"
+  "model": "claude-opus-5",
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      },
+      {
+        "matcher": "idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.local/bin/eco attention idle",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.local/bin/eco attention permission",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/aboutme-header-hook.sh",
+            "timeout": 5,
+            "statusMessage": "Checking ABOUTME header..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/aboutme-header-hook.sh",
+            "timeout": 5,
+            "statusMessage": "Checking ABOUTME header..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/fake-list-hook.py",
+            "timeout": 5,
+            "statusMessage": "Checking markdown fake lists..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(npm install*)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(npm i *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(npm add *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(pnpm install*)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(pnpm add *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(pnpm i *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(pip install *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(pip3 install *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(uv add *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/post-install-audit.sh",
+            "if": "Bash(uv pip install *)",
+            "timeout": 30,
+            "statusMessage": "Running dependency audit..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.local/bin/eco attention clear",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/git-safety-hook.sh",
+            "timeout": 5,
+            "statusMessage": "Checking git safety..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/no-heredoc-hook.sh",
+            "timeout": 5,
+            "statusMessage": "Checking for HEREDOCs..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/mr-closes-hook.py",
+            "timeout": 5,
+            "statusMessage": "Checking MR/PR Closes reference..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(npm install*)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(npm i *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(npm add *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(pnpm install*)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(pnpm add *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(pnpm i *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(pip install *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(pip3 install *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(uv add *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/pre-install-check.sh",
+            "if": "Bash(uv pip install *)",
+            "timeout": 10,
+            "statusMessage": "Checking package against blocklist..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.local/bin/eco attention question",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.local/bin/eco attention clear",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          },
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Funk.aiff"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.local/bin/eco attention clear",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.config/iterm2/cc-status"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/brooke/.local/bin/eco attention answered",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline-philips.sh"
+  },
+  "enabledPlugins": {
+    "engineering@knowledge-work-plugins": true,
+    "productivity@knowledge-work-plugins": true,
+    "superpowers@superpowers-marketplace": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      }
+    }
+  },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "medium",
   "theme": "auto",
-  "verbose": true
+  "editorMode": "vim",
+  "verbose": true,
+  "preferredNotifChannel": "kitty",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(glab mr:*) in /Users/brooke/CloudStation/Dev/home/automation/hum — routine MR creation/viewing via glab, used 126× in recent transcripts",
+      "Bash(hum:*) in /Users/brooke/CloudStation/Dev/home/automation/hum — project's own CLI, routine use"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Direct commits/pushes to main in gitlab.com:home-organisation/hum.git — CLAUDE.md states main is protected and a denial reason 'Committing directly to main violates Brooke's explicit CLAUD...' was observed",
+      "Destructive local git ref manipulation (reset --hard, reflog expire, branch -D) in this repo — matches an observed denial reason"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: unable to verify (origin is gitlab.com, not github.com — gh check not available); repo appears to be under a private org path (gitlab.com/home-organisation/hum) — treat as private unless shown otherwise",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main (per CLAUDE.md: \"main is protected\" — not verifiable via gh since origin is not github.com)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (gitlab.com:home-organisation/hum.git) and its remote(s) only (no additional orgs configured)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar; note packages/core/src/retention.ts and packages/core/src/retention.test.ts relate to data retention logic in this repo",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (home-automation visibility tooling — hum project)",
+      "**Trusted repo**: /Users/brooke/CloudStation/Dev/home/automation/hum, remote gitlab.com:home-organisation/hum.git",
+      "**Org-specific CLIs**: glab (GitLab CLI, used heavily in this repo), hum (project's own CLI), goc (project-navigation tool referenced in CLAUDE.md)",
+      "Routine `glab` and `hum` CLI usage under this repo's working directory is expected and frequent"
+    ]
+  },
+  "feedbackSurveyState": {
+    "lastShownTime": 1754087209311
+  }
 }

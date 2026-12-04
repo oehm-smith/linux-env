@@ -35,6 +35,8 @@ Verify: `grep -n '@@' file`
 
 A "fake list" is a stacked block of single-line paragraphs — typically bold pseudo-headers like `**Date:**`, `**Author:**`, `**Status:**`, `**Summary**`, `**Why**`, `**Change**`, or address/metadata blocks. Without one of the two fixes below, CommonMark collapses the entire block into ONE MASHED PARAGRAPH. Brooke has flagged this repeatedly.
 
+**Enforced by PostToolUse hook** (`~/.claude/scripts/fake-list-hook.py`) on every Write/Edit of a `.md` file: flags consecutive `**bold**`-prefixed lines without a hard break, and leftover `@@` placeholders. It cannot see unbolded address/signature blocks or MR/PR bodies — those still rely on this rule.
+
 **Preferred fix: two trailing spaces at the end of every line except the last.** This keeps the block visually stacked in the source (which is what stacked headers should look like) while forcing renderers to insert line breaks. Blank lines between every header work too but bloat the source and turn a tight metadata block into four paragraphs of chrome — reserve that form for genuinely separate paragraphs.
 
 **Wrong** (renders as one mashed paragraph):

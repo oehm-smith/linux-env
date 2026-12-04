@@ -82,5 +82,17 @@ Closes https://gitlab.com/group/repo/-/issues/7
 Closes https://gitlab.com/group/repo/-/issues/8
 ```
 
-**Milestone API** (GitLab): `glab api projects/<group>%2F<repo>/milestones --method POST -f title="Phase N: Name"`
+**Milestone API** (GitLab): `glab api projects/<group>%2F<repo>/milestones --method POST -f title="Phase N: Name"`  
 **Milestone API** (GitHub): `gh api repos/:owner/:repo/milestones --method POST -f title="Phase N: Name"`
+
+**Inserting a new milestone — dot-version if the next number is taken.**
+A milestone that arises mid-phase (new scope, restructure, insertion between existing phases) gets numbered by this rule:
+
+- If the next sequential number is free, use it. Current is Phase 4 and Phase 5 doesn't exist → new milestone is Phase 5.
+- If the next sequential number already exists, insert as a dot-version of the current one. Current is Phase 4, Phase 5 already exists → new milestone is Phase 4.1.
+- If the dot-version is also taken, add another dot. Current is Phase 4.1, Phase 4.2 exists → new milestone is Phase 4.1.1.
+
+Rule-of-thumb: dot-versions are for *insertions* (slotted between committed work); sequential numbers are for *continuations* (next thing on the roadmap). Never renumber existing milestones to make room.
+
+**Starting a `Future N` milestone — promote it to the next phase first.**
+Before any work starts on a backlog milestone, rename it to the next sequential phase: if the highest phase is Phase 5, `Future 1: OAuth` becomes `Phase 6: OAuth`. Then open its plan and task issues. Its description changes from the goal to what is being worked on. Promoting a Future milestone is not renumbering, since a Future number is only a backlog slot. The remaining Future milestones keep their numbers.
