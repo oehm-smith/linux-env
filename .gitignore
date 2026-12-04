@@ -19,3 +19,16 @@ HOME/.claude/.credentials.lock
 HOME/.claude/plugins/plugin-directory-cache-v2.json
 HOME/.claude/plugins/synced/
 HOME/.claude/skills/synced/
+
+# Codex — track only hand-maintained config; everything else is runtime state
+# (packages, sessions, sqlite dbs, caches, logs, auth.json credentials) that
+# Codex regenerates per machine. Allowlist, since Codex keeps adding new
+# versioned state files (state_5.sqlite, logs_2.sqlite, ...).
+HOME/.codex/*
+!HOME/.codex/AGENTS.md
+!HOME/.codex/config.toml
+!HOME/.codex/hooks.json
+!HOME/.codex/hooks/
+!HOME/.codex/instructions/
+!HOME/.codex/rules/
+HOME/.codex/rules/default-og.og-rules

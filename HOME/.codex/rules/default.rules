@@ -1,0 +1,17 @@
+# Allowing everythign through with default to user prompt, and handling speecific commands in ~/.codex/hooks.json and ~/.codes/hooks/*
+prefix_rule(
+    pattern = ["glab", ["api", "issue", "mr", "pipeline", "ci", "repo", "release", "label"]],
+    decision = "prompt",
+)
+
+prefix_rule(
+    pattern = ["git"],
+    decision = "prompt",
+)
+prefix_rule(pattern=["curl"], decision="prompt")
+prefix_rule(pattern=["scripts/test-essay-search.sh", "--integration"], decision="allow")
+prefix_rule(pattern=["/bin/zsh", "-lc", "OLLAMA_MODELS=/private/tmp/essay-embedding-ollama OLLAMA_HOST=127.0.0.1:11435 ollama serve"], decision="allow")
+prefix_rule(pattern=["/bin/zsh", "-lc", "OLLAMA_HOST=127.0.0.1:11435 ollama list"], decision="allow")
+prefix_rule(pattern=["/bin/zsh", "-lc", "OLLAMA_MODELS=/Users/brooke/.ollama/models OLLAMA_NOPRUNE=1 OLLAMA_HOST=127.0.0.1:11436 ollama serve"], decision="allow")
+prefix_rule(pattern=["python3", "/private/tmp/essay-map-label-trial.py"], decision="allow")
+prefix_rule(pattern=["/bin/zsh", "-lc", "OLLAMA_HOST=127.0.0.1:11435 ollama pull nomic-embed-text"], decision="allow")
