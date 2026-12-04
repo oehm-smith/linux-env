@@ -16,6 +16,11 @@ HOME/.hermes/
 # Claude runtime state — synced caches, lockfiles, directory caches that
 # Claude Code regenerates per machine.
 HOME/.claude/.credentials.lock
+HOME/.claude/daemon/
+HOME/.claude/daemon.log
+HOME/.claude/jobs/
+HOME/.claude/gh-pr-status-cache.json
+HOME/.claude/plugins/store/
 HOME/.claude/plugins/plugin-directory-cache-v2.json
 HOME/.claude/plugins/synced/
 HOME/.claude/skills/synced/
