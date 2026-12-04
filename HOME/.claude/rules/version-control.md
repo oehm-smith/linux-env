@@ -32,7 +32,7 @@ NEVER assume `main` or `master`. If remote HEAD is misconfigured, warn Brooke.
 - If not in a git repo, STOP and ask permission to initialize.
 - Ask how to handle uncommitted changes when starting work. Suggest committing existing work first.
 - Create a WIP branch when starting work without a clear branch.
-- Commit frequently at logical milestones. Commit journal entries.
+- Commit frequently at logical milestones. Commit diary and journal entries (`docs/diary/`, `docs/journal/`).
 - **Branch prefixes**: `feat/`, `fix/`, `refactor/`, `docs/`, `test/`, `build/`, `ci/`, `chore/`
 - Run all tests before commit.
 - PR review feedback: make separate commits (not `--amend`) to preserve review history.

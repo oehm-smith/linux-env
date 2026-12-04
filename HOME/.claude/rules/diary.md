@@ -1,8 +1,9 @@
-# Diary
+# Diary and journal
 
 Keep a per-project diary so future Claude sessions (and Brooke) can
 reconstruct what shipped, what was decided, and why — without reading
-every PR.
+every PR. Keep a per-project journal (see **Journal** below) for the
+durable insights: what was learned, not what was done.
 
 ## Location
 
@@ -82,6 +83,37 @@ as milestone-equivalents and write a closing summary paragraph:
 
 When unsure, write the daily bullets and skip the summary paragraph —
 the bullets are the floor, the summary is nice-to-have.
+
+## Journal
+
+The diary records what shipped; the journal records what was learned.
+Journal entries are the insights a future session should know before
+it repeats a mistake: library and platform gotchas, approaches that
+failed and why, design lessons, how Brooke prefers to work in this
+project, and unrelated issues noticed but deliberately not fixed.
+
+### Location
+
+Same layout as the diary, in a sibling folder:
+
+- **Code projects:** `docs/journal/YYYY-MM-DD.md` in the project repo,
+  committed like any other doc. One file per day.
+- **Life-admin / registry-only entries:** `<dir>/journal/YYYY-MM-DD.md`.
+- **Cross-project work:** write each insight in the journal of the
+  project it is about. An insight about Brooke rather than a project
+  goes in memory files instead. Never keep a journal in `~/.claude`.
+
+A project's own `CLAUDE.md` wins where `docs/journal/` already means
+something else. Ecosystem's `docs/journal/` holds Brooke's "journal for
+day" suite summaries (`YYYY-MM-DD_journal.md`); follow ecosystem's
+`CLAUDE.md` there.
+
+### Writing and reading it
+
+Write an entry when something durable is learned, not on a schedule.
+Group entries under short headings; state the lesson first, then the
+evidence. Before starting complex work in a project, search its
+`docs/journal/` for the area you are about to touch.
 
 ## Does NOT replace
 
