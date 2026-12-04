@@ -110,6 +110,12 @@ day" suite summaries (`YYYY-MM-DD_journal.md`); follow ecosystem's
 
 ### Writing and reading it
 
+The journal is written for a human reader. Brooke reads it and
+includes it in the daily journal, so write it as prose: full sentences
+in paragraphs, readable without the code open. No timestamped log
+lines, bullet fragments, pasted tool output or internal shorthand;
+that belongs in the diary or the MR.
+
 Write an entry when something durable is learned, not on a schedule.
 Group entries under short headings; state the lesson first, then the
 evidence. Before starting complex work in a project, search its
