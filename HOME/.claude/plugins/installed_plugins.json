@@ -39,6 +39,16 @@
         "lastUpdated": "2026-05-02T04:00:33.929Z",
         "gitCommitSha": "9789ea78ad66e395a9c709146cacecdc14ce2abf"
       }
+    ],
+    "pyright-lsp@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/Users/brooke/.claude/plugins/cache/claude-plugins-official/pyright-lsp/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-10-14T22:25:57.263Z",
+        "lastUpdated": "2026-10-14T22:25:57.263Z",
+        "gitCommitSha": "8d392c8169665866be1d95f2bfeda5aaae7149dd"
+      }
     ]
   }
 }
