@@ -31,3 +31,4 @@ HOME/.codex/*
 !HOME/.codex/hooks/
 !HOME/.codex/instructions/
 !HOME/.codex/rules/
+HOME/.codex/rules/default-og.og-rules
