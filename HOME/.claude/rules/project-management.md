@@ -2,16 +2,14 @@
 
 ## Project Registry
 
-Global registry at `~/.claude/registry/projects.json`. Single source of truth across all sessions.
+Global View (GV) is the registry of every project and life-admin domain. The "Global View" section of `~/.claude/CLAUDE.md` says how to find an entry and keep it fresh; GV's `CONVENTION.md` has the field rules.
 
 **YOU MUST:**
-- Check the registry when starting work in any project — update stale entries
-- Add new projects when creating them
-- Update `status` and `notes` when status changes, milestones are reached, or significant decisions are made
-- Fill in `language: "unknown"` when determinable from project contents
-- Generate a status report when Brooke asks — formatted table with columns: Project, Language, Status, Path, Notes. Sorted by status: `active`, `rewrite`, `released`, `paused`, `archived`. Within `active`, sort by `priority` (1 = highest)
+- When starting work in any project, find its GV entry: the `Global View slug:` line in the project's `CLAUDE.md`, else the `global-view` MCP tools `search_entries` and `get_entry`. Update stale PM fields through GV.
+- When creating a new project, ask Brooke whether to add it, then run `global-view add <slug> <dir>`.
+- Generate a status report when Brooke asks: read the entries with `list_entries` and show a table with columns Project, Status, Priority, Next, Path. Sort by status (`Active`, `Blocked`, `Waiting`, `Paused`, `Done`), then by priority (`P0` first).
 
-**Valid statuses:** `active` (being worked on), `planned` (not yet started), `released` (functional, in use), `paused` (temporarily stopped), `rewrite` (planned rearchitecture), `archived` (no longer relevant)
+**Valid statuses:** GV's five, case-sensitive: `Active`, `Blocked`, `Waiting`, `Paused`, `Done`. Priorities are `P0` (drop everything) to `P3` (backburner).
 
 ## Project Setup
 
@@ -20,7 +18,7 @@ When starting work in a NEW project, ask:
 1. **Methodology** — list available from `~/.claude/methodologies/*.md`, or "None" for vibe coding
 2. **Complexity** — simple (< 5 files) or complex (multi-service, long-term)? Multiple features simultaneously? Git worktrees?
 3. **Apply answers**: methodology selected → import it; simple → no worktrees; complex → offer worktrees + agent workflow
-4. **Update registry** — add if missing, verify if exists, fill unknowns
+4. **Global View entry** — find it, or offer to add it (see Project Registry above)
 5. **Record preference** — check for `.claude-project.json`, offer to create if none
 
 **Don't ask if**: Brooke already stated preference, it's a one-file change, or preferences were established earlier in session.
