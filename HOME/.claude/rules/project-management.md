@@ -55,7 +55,7 @@ Methodology and worktrees are independent choices.
 
 ## Learning & Memory
 
-- Use the journal frequently for technical insights, failed approaches, and user preferences
-- Search the journal before starting complex tasks
+- Use the project's journal (`docs/journal/`, see `rules/diary.md`) frequently for technical insights, failed approaches, and user preferences
+- Search the project's journal before starting complex tasks
 - Document architectural decisions and outcomes
 - When you notice unrelated issues, journal them rather than fixing immediately
