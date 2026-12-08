@@ -26,6 +26,8 @@ Triggers: "print to pdf", "print to word", "create pdf for X", "make a docx of X
 
 All three wrappers accept the same styling flags: `-t <template>` picks a bundle by bare name, `--project "<string>"` supplies the `$project$` header/footer substitution.
 
+**CRITICAL — `-t` takes a BARE NAME, never a file extension.** Pass `-t bespoke`, NOT `-t bespoke.docx` or `-t bespoke.typ`. The bundle resolver auto-picks the right file by output format: `.typ` for PDF (the primary Typst pipeline, which renders tables and complex layouts correctly), `.docx` for DOCX output. Passing `-t <name>.docx` with a `.pdf` output forces the **legacy DOCX→PDF pipeline** (pandoc → DOCX → soffice PDF) that mangles tables, breaks banners, and produces the "old bad" rendering. If a PDF comes out looking broken (table collapsed to vertical list, banner bleeding, literal `$` characters in text), check the `-t` arg first — it is almost always a stray extension.
+
 **Fast path** — single file, one PDF:
 ```bash
 md-convert.sh <input.md> -o <output.pdf>
